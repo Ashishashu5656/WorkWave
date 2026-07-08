@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorkWave | Find Your Next Role</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand">Work<span>Wave</span></a>
+      <div class="nav-links">
+        <a href="#jobs">Find Jobs</a>
+        <a href="#articles">Career Resources</a>
+        <a href="#about">About Us</a>
+      </div>
+      <div class="nav-auth">
+        {% if user %}
+          <div class="user-chip">
+            {% if user.picture %}
+              <img src="{{ user.picture }}" alt="" class="user-avatar" />
+            {% endif %}
+            <span class="user-name">{{ user.name }}</span>
+          </div>
+          <a href="{{ url_for('logout') }}" class="btn-ghost">Sign out</a>
+        {% else %}
+          <a href="{{ url_for('login', provider='google') }}" class="btn-oauth btn-google">Sign in with Google</a>
+          <a href="{{ url_for('login', provider='facebook') }}" class="btn-oauth btn-facebook">Sign in with Facebook</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="wave-field" aria-hidden="true">
+      <svg class="wave wave-1" viewBox="0 0 1600 200" preserveAspectRatio="none"><path d="M0,100 C200,180 400,20 600,100 C800,180 1000,20 1200,100 C1400,180 1600,20 1600,100 L1600,200 L0,200 Z"/></svg>
+      <svg class="wave wave-2" viewBox="0 0 1600 200" preserveAspectRatio="none"><path d="M0,100 C200,20 400,180 600,100 C800,20 1000,180 1200,100 C1400,20 1600,180 1600,100 L1600,200 L0,200 Z"/></svg>
+      <svg class="wave wave-3" viewBox="0 0 1600 200" preserveAspectRatio="none"><path d="M0,100 C200,140 400,60 600,100 C800,140 1000,60 1200,100 C1400,140 1600,60 1600,100 L1600,200 L0,200 Z"/></svg>
+    </div>
+
+    <div class="container hero-content">
+      <p class="eyebrow">LinkedIn &middot; Indeed &middot; Naukri &middot; Glassdoor &middot; ZipRecruiter</p>
+      <h1>Work<span>Wave</span></h1>
+      <p class="tagline">One search. Every job board. Zero noise.</p>
+
+      <form id="search-form" class="search-form">
+        <input
+          type="text"
+          id="query"
+          placeholder="e.g. Data Analyst in Lucknow"
+          required
+        />
+        <select id="employment-type">
+          <option value="">Any type</option>
+          <option value="FULLTIME">Full-time</option>
+          <option value="CONTRACTOR">Contract</option>
+          <option value="PARTTIME">Part-time</option>
+          <option value="INTERN">Internship</option>
+        </select>
+        <select id="date-posted">
+          <option value="all">Any time</option>
+          <option value="today">Today</option>
+          <option value="3days">Last 3 days</option>
+          <option value="week">Last week</option>
+          <option value="month">Last month</option>
+        </select>
+        <label class="remote-toggle">
+          <input type="checkbox" id="remote-only" />
+          Remote only
+        </label>
+        <button type="submit">
+          <span>Search Jobs</span>
+        </button>
+      </form>
+    </div>
+  </header>
+
+  <main class="container" id="jobs">
+    <div id="status" class="status"></div>
+    <div id="results" class="results-grid"></div>
+  </main>
+
+  <section class="articles" id="articles">
+    <div class="container">
+      <p class="section-eyebrow">Career Resources</p>
+      <h2>Get hired, not just noticed</h2>
+      <p class="section-sub">Practical, no-fluff guides for every stage of the search.</p>
+
+      <div class="articles-grid">
+        <article class="article-card">
+          <span class="tag">Resume</span>
+          <h3>Building a resume that survives the ATS filter</h3>
+          <p>Most resumes get filtered before a human ever sees them. Learn how applicant tracking systems parse your resume, and the formatting choices that keep you from getting silently rejected.</p>
+        </article>
+
+        <article class="article-card">
+          <span class="tag">Portfolio</span>
+          <h3>Three portfolio projects that actually get you interviews</h3>
+          <p>A Power BI dashboard, a SQL query project, and a Python EDA notebook — done well and hosted publicly — signal more to a hiring manager than another certificate.</p>
+        </article>
+
+        <article class="article-card">
+          <span class="tag">Interviews</span>
+          <h3>Answering "walk me through your resume" without rambling</h3>
+          <p>A tight, structured answer to the first question sets the tone for the whole interview. Here's a simple framework that keeps you on track under pressure.</p>
+        </article>
+
+        <article class="article-card">
+          <span class="tag">LinkedIn</span>
+          <h3>Fixing the five most common LinkedIn profile mistakes</h3>
+          <p>Recruiters skim, not read. Small changes to your headline, banner, and "About" section make the difference between a scroll-past and a message.</p>
+        </article>
+
+        <article class="article-card">
+          <span class="tag">Remote Work</span>
+          <h3>What actually matters when applying to remote roles</h3>
+          <p>Time zone overlap, async communication skills, and a home setup you can speak to confidently — the details that separate remote-ready candidates from the rest.</p>
+        </article>
+
+        <article class="article-card">
+          <span class="tag">Negotiation</span>
+          <h3>Negotiating your first offer without feeling awkward</h3>
+          <p>You don't need leverage from another offer to ask a reasonable question. A calm, specific ask is often all it takes to improve your starting package.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container about-inner">
+      <div class="about-text">
+        <p class="section-eyebrow">About Us</p>
+        <h2>Built by a job seeker, for job seekers</h2>
+        <p>
+          WorkWave started as a simple frustration: every job board shows something different,
+          and checking five tabs a day to find new postings is exhausting. So instead, WorkWave
+          pulls listings from major Indian and global job boards into one place, updated in
+          real time, with the noise filtered out.
+        </p>
+        <p>
+          No account walls, no recruiter spam, no recycled listings from three months ago.
+          Just a fast way to see what's actually open right now.
+        </p>
+      </div>
+      <div class="about-stats">
+        <div class="stat">
+          <span class="stat-num">5+</span>
+          <span class="stat-label">Job boards aggregated</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">Real-time</span>
+          <span class="stat-label">Listings, not cached data</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">Free</span>
+          <span class="stat-label">Always, no paywalls</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>WorkWave &mdash; built by Ashish. Powered by JSearch API.</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
